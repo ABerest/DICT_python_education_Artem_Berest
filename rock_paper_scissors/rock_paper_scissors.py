@@ -1,8 +1,4 @@
-
 import random
-
-# Список доступних варіантів
-options = ["rock", "paper", "scissors"]
 
 # Введення імені користувача
 name = input("Enter your name: ")
@@ -15,12 +11,23 @@ rating = 0
 try:
     with open("rating.txt", "r", encoding="utf-8") as file:
         for line in file:
-            player, score = line.split()
-            if player == name:
-                rating = int(score)
+            data = line.split()
+            if len(data) == 2 and data[0] == name:
+                rating = int(data[1])
                 break
 except FileNotFoundError:
     pass
+
+# Введення доступних варіантів
+user_options = input().strip()
+
+# Вибір списку варіантів
+if user_options == "":
+    options = ["rock", "paper", "scissors"]
+else:
+    options = [option.strip() for option in user_options.split(",")]
+
+print("Okay, let's start")
 
 # Основний цикл гри
 while True:
@@ -43,16 +50,25 @@ while True:
         # Випадковий вибір комп'ютера
         computer_choice = random.choice(options)
 
+        # Знаходження індексу вибору користувача
+        user_index = options.index(user_choice)
+
+        # Створення списку інших варіантів
+        other_options = options[user_index + 1:] + options[:user_index]
+
+        # Розділення списку навпіл
+        half = len(options) // 2
+        winning_options = other_options[:half]
+        losing_options = other_options[half:]
+
         # Перевірка результату гри
         if user_choice == computer_choice:
             print(f"There is a draw ({computer_choice})")
             rating += 50
 
-        elif (user_choice == "rock" and computer_choice == "scissors") or \
-             (user_choice == "paper" and computer_choice == "rock") or \
-             (user_choice == "scissors" and computer_choice == "paper"):
-            print(f"Well done. The computer chose {computer_choice} and failed")
-            rating += 100
+        elif computer_choice in winning_options:
+            print(f"Sorry, but the computer chose {computer_choice}")
 
         else:
-            print(f"Sorry, but the computer chose {computer_choice}")
+            print(f"Well done. The computer chose {computer_choice} and failed")
+            rating += 100
