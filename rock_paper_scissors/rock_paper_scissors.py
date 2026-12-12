@@ -1,13 +1,21 @@
+
+import random
+
+# Список доступних варіантів
+options = ["rock", "paper", "scissors"]
+
 # Введення вибору користувача
 user_choice = input()
 
-# Вибір варіанта, який перемагає
-if user_choice == "rock":
-    computer_choice = "paper"
-elif user_choice == "paper":
-    computer_choice = "scissors"
-elif user_choice == "scissors":
-    computer_choice = "rock"
+# Випадковий вибір комп'ютера
+computer_choice = random.choice(options)
 
-# Виведення результату
-print(f"Sorry, but the computer chose {computer_choice}")
+# Перевірка результату гри
+if user_choice == computer_choice:
+    print(f"There is a draw ({computer_choice})")
+elif (user_choice == "rock" and computer_choice == "scissors") or \
+     (user_choice == "paper" and computer_choice == "rock") or \
+     (user_choice == "scissors" and computer_choice == "paper"):
+    print(f"Well done. The computer chose {computer_choice} and failed")
+else:
+    print(f"Sorry, but the computer chose {computer_choice}")
